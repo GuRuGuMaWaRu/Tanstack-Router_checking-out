@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { useQuery, useMutation } from '@tanstack/react-query'
 
@@ -18,7 +18,7 @@ function TanStackQueryDemo() {
     initialData: [],
   })
 
-  const { mutate: addTodo } = useMutation({
+  const { mutateAsync: addTodo } = useMutation({
     mutationFn: (todo: string) =>
       fetch('/demo/api/tq-todos', {
         method: 'POST',
@@ -29,10 +29,10 @@ function TanStackQueryDemo() {
 
   const [todo, setTodo] = useState('')
 
-  const submitTodo = useCallback(async () => {
+  const submitTodo = async () => {
     await addTodo(todo)
     setTodo('')
-  }, [addTodo, todo])
+  }
 
   return (
     <div

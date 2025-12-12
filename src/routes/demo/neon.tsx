@@ -54,7 +54,7 @@ function App() {
 
   return (
     <div
-      className="flex items-center justify-center min-h-screen bg-gradient-to-br from-purple-100 to-blue-100 p-4 text-white"
+      className="flex items-center justify-center min-h-screen bg-linear-to-br from-purple-100 to-blue-100 p-4 text-white"
       style={{
         backgroundImage:
           'radial-gradient(circle at 5% 40%, #63F655 0%, #00E0D9 40%, #1a0f0a 100%)',
@@ -62,17 +62,17 @@ function App() {
     >
       <div className="w-full max-w-2xl p-8 rounded-xl backdrop-blur-md bg-black/50 shadow-xl border-8 border-black/10">
         <div className="flex items-center justify-center gap-4 mb-8 bg-black/30 p-4 rounded-lg">
-          <div className="relative">
-            <div className="absolute -inset-1 bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-lg blur opacity-75 group-hover:opacity-100 transition duration-1000"></div>
+          <div className="relative group">
+            <div className="absolute -inset-2 bg-linear-to-r from-emerald-400 to-cyan-400 rounded-lg blur opacity-60 group-hover:opacity-100 transition-opacity duration-500"></div>
             <div className="relative">
               <img
                 src="/demo-neon.svg"
                 alt="Neon Logo"
-                className="w-12 h-12 transform hover:scale-110 transition-transform duration-200"
+                className="w-12 h-12 transform group-hover:scale-110 transition-transform duration-300"
               />
             </div>
           </div>
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-emerald-200 to-cyan-200 text-transparent bg-clip-text">
+          <h1 className="text-3xl font-bold bg-linear-to-r from-emerald-200 to-cyan-200 text-transparent bg-clip-text">
             Neon Database Demo
           </h1>
         </div>

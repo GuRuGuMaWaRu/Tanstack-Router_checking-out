@@ -1,19 +1,14 @@
 import fs from 'node:fs'
 import { useCallback, useState } from 'react'
 import { createFileRoute, useRouter } from '@tanstack/react-router'
-import { createServerFn } from '@tanstack/react-start'
+import { createMiddleware, createServerFn } from '@tanstack/react-start'
 
-/*
 const loggingMiddleware = createMiddleware().server(
   async ({ next, request }) => {
     console.log("Request:", request.url);
     return next();
   }
 );
-const loggedServerFunction = createServerFn({ method: "GET" }).middleware([
-  loggingMiddleware,
-]);
-*/
 
 const TODOS_FILE = 'todos.json'
 
@@ -34,10 +29,15 @@ async function readTodos() {
 
 const getTodos = createServerFn({
   method: 'GET',
-}).handler(async () => await readTodos())
+}).middleware([
+  loggingMiddleware,
+]).handler(async () => await readTodos())
 
 const addTodo = createServerFn({ method: 'POST' })
   .inputValidator((d: string) => d)
+  .middleware([
+    loggingMiddleware,
+  ])
   .handler(async ({ data }) => {
     const todos = await readTodos()
     todos.push({ id: todos.length + 1, name: data })
